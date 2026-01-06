@@ -1,0 +1,596 @@
+{
+  "prediction_cmd": "USalign {structure1} {structure2}",
+  "conda_env_name": null,
+  "inputs": [
+    {
+      "name": "structure1",
+      "flag": "",
+      "description": "First structure file (PDB or mmCIF format)",
+      "extension": ".pdb",
+      "required": true,
+      "remote_path": "/root/structure1.pdb",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "structure2",
+      "flag": "",
+      "description": "Second structure file (PDB or mmCIF format)",
+      "extension": ".pdb",
+      "required": true,
+      "remote_path": "/root/structure2.pdb",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "mol",
+      "flag": "--mol",
+      "description": "Type of molecule(s) to align: auto, prot, RNA",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "auto",
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "mm",
+      "flag": "--mm",
+      "description": "Multimeric alignment option (0-6)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "ter",
+      "flag": "--ter",
+      "description": "Number of chains to align (0-3)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 2,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "TMscore",
+      "flag": "--TMscore",
+      "description": "TM-score superposition mode (0-7)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "byresi",
+      "flag": "--byresi",
+      "description": "TM-score superposition mode (same as -TMscore)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "I",
+      "flag": "--I",
+      "description": "Use final alignment specified by FASTA file",
+      "extension": ".txt",
+      "required": false,
+      "remote_path": "/root/align.txt",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "i",
+      "flag": "--i",
+      "description": "Use alignment as initial alignment (FASTA format)",
+      "extension": ".txt",
+      "required": false,
+      "remote_path": "/root/align.txt",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "m",
+      "flag": "--m",
+      "description": "Output rotation matrix file path",
+      "extension": ".txt",
+      "required": false,
+      "remote_path": "/root/matrix.txt",
+      "input_type": "file",
+      "default": null,
+      "is_output": true,
+      "source": "local"
+    },
+    {
+      "name": "d",
+      "flag": "--d",
+      "description": "TM-score scaled by assigned d0 (e.g., 3.5 for MaxSub)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "u",
+      "flag": "--u",
+      "description": "TM-score normalized by assigned length",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "L",
+      "flag": "--L",
+      "description": "TM-score normalized by assigned length (same as -u)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "o",
+      "flag": "--o",
+      "description": "Output prefix for superposed structure files",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/sup",
+      "input_type": "value",
+      "default": null,
+      "is_output": true,
+      "source": "local"
+    },
+    {
+      "name": "rasmol",
+      "flag": "--rasmol",
+      "description": "Output prefix for RasMol viewing files",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/sup",
+      "input_type": "value",
+      "default": null,
+      "is_output": true,
+      "source": "local"
+    },
+    {
+      "name": "chimerax",
+      "flag": "--chimerax",
+      "description": "Output prefix for ChimeraX viewing files",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/sup",
+      "input_type": "value",
+      "default": null,
+      "is_output": true,
+      "source": "local"
+    },
+    {
+      "name": "do",
+      "flag": "--do",
+      "description": "Output distance of aligned residue pairs",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "a",
+      "flag": "--a",
+      "description": "TM-score normalized by average length (T/F)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "F",
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "fast",
+      "flag": "--fast",
+      "description": "Fast but slightly inaccurate alignment",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "se",
+      "flag": "--se",
+      "description": "Do not perform superposition",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "v",
+      "flag": "--v",
+      "description": "Print version of US-align",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "seq",
+      "flag": "--seq",
+      "description": "Sequence dependent alignment (same as -byresi 5)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "cp",
+      "flag": "--cp",
+      "description": "Circular permutation alignment",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "bool",
+      "default": false,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "dir",
+      "flag": "--dir",
+      "description": "All-against-all alignment in directory",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/chains/",
+      "input_type": "directory",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "dir1",
+      "flag": "--dir1",
+      "description": "Search directory for structure1 list",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/chains1/",
+      "input_type": "directory",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "dir2",
+      "flag": "--dir2",
+      "description": "Search directory for structure2 list",
+      "extension": "",
+      "required": false,
+      "remote_path": "/root/chains2/",
+      "input_type": "directory",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "suffix",
+      "flag": "--suffix",
+      "description": "File suffix for -dir1/-dir2 files",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "",
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "atom",
+      "flag": "--atom",
+      "description": "4-character atom name for residue representation",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": " CA ",
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "split",
+      "flag": "--split",
+      "description": "Split PDB into chains mode (0-2)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 2,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "outfmt",
+      "flag": "--outfmt",
+      "description": "Output format (-1, 0, 1, 2)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "TMcut",
+      "flag": "--TMcut",
+      "description": "TM-score cutoff threshold",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": -1,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "mirror",
+      "flag": "--mirror",
+      "description": "Align mirror image of structure (0-1)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "het",
+      "flag": "--het",
+      "description": "Align HETATM residues (0-2)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 0,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "full",
+      "flag": "--full",
+      "description": "Show full pairwise alignment for -mm 2 or 4 (T/F)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "F",
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "infmt1",
+      "flag": "--infmt1",
+      "description": "Input format for structure1 (-1, 0, 1, 3)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": -1,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "infmt2",
+      "flag": "--infmt2",
+      "description": "Input format for structure2 (-1, 0, 1, 3)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": -1,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "chainmap",
+      "flag": "--chainmap",
+      "description": "Chain mapping file for -mm 1",
+      "extension": ".txt",
+      "required": false,
+      "remote_path": "/root/chainmap.txt",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "chain1",
+      "flag": "--chain1",
+      "description": "Chains to parse in structure1 (comma-separated)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "chain2",
+      "flag": "--chain2",
+      "description": "Chains to parse in structure2 (comma-separated)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "model1",
+      "flag": "--model1",
+      "description": "Models to parse in structure1 (comma-separated)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "model2",
+      "flag": "--model2",
+      "description": "Models to parse in structure2 (comma-separated)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "alignment_results",
+      "description": "Structure alignment results printed to stdout",
+      "extension": "",
+      "remote_path": "",
+      "enable_flag": "",
+      "output_type": "file"
+    },
+    {
+      "name": "rotation_matrix",
+      "description": "Rotation matrix for superposition",
+      "extension": ".txt",
+      "remote_path": "/root/matrix.txt",
+      "enable_flag": "--m /root/matrix.txt",
+      "output_type": "file"
+    },
+    {
+      "name": "superposed_structures",
+      "description": "Superposed structure files (various formats)",
+      "extension": "",
+      "remote_path": "/root/sup*",
+      "enable_flag": "--o /root/sup",
+      "output_type": "file"
+    }
+  ],
+  "checkpoint_url": null,
+  "checkpoint_names": [],
+  "default_checkpoint": null,
+  "example_inputs": {
+    "structure1": "PDB1.pdb",
+    "structure2": "PDB2.pdb"
+  },
+  "sync_patterns": [
+    "**/*.py",
+    "*.yaml",
+    "*.toml",
+    "**/*.cpp",
+    "**/*.h",
+    "Makefile",
+    "**/*.pdb",
+    "**/*.cif",
+    "**/*.txt"
+  ],
+  "docker_working_dir": null,
+  "setup_method": "setup_script",
+  "docker_image": null,
+  "conda_packages": [],
+  "pip_packages": [],
+  "conda_channels": "",
+  "conda_protected": [],
+  "foundation_packages": [],
+  "stable_packages": [],
+  "runtime_packages": [],
+  "gpu_required": false,
+  "gpu_type": null,
+  "setup_script": "make",
+  "environment_variables": {
+    "MAMBA_ROOT_PREFIX": "/opt/conda",
+    "PATH": "/opt/conda/bin:/root/.local/bin:$PATH"
+  },
+  "environment_file": null,
+  "repo_install_cmd": null,
+  "checkpoint_download_cmd": null,
+  "special_pip_commands": [],
+  "redirect_repo": null,
+  "script_path": null,
+  "execution_strategy": "Based on the readme.txt and Dockerfile, I can now provide the execution strategy document:\n\n```\nSTRATEGY: US-align\n\nSUMMARY: Universal structure alignment tool for proteins and nucleic acids\n\nSETUP FLOW:\n1. Compile from source - make\n   OR\n2. Install via package manager - conda install -c bioconda usalign\n   OR  \n3. Build Docker image - docker build -t usalign .\n4. Run Docker container - docker run -it usalign\n\nENV ACTIVATION: none required\n\nPREDICTION PATTERN: ./USalign structure1.pdb structure2.pdb [options]\n\nSPECIAL CONSIDERATIONS:\n- Native binary (C++) - no Python environment needed\n- Supports compressed files (.gz, .bz2) on Linux/Mac/WSL2 if gunzip available\n- Windows native build cannot parse compressed files (lacks POSIX support)\n- Can align single pairs or batch process directories with -dir option\n- Multiple output formats via -outfmt flag\n- PyMOL plugin available for interactive visualization (requires pymol and USalign in PATH)\n- Alternative executables: TMalign, TMscore, MMalign, qTMclust (built with same make command)\n- Supports both PDB and PDBx/mmCIF formats\n- Static compilation recommended for Linux (use -static flag), forbidden on Mac OS\n\nWORKING DIR: repo root\n\nGITHUB DEPENDENCIES:\nNone - standalone C++ tool with no external dependencies beyond standard C++ libraries\n```",
+  "_haiku_review": {
+    "review": "Review parsing failed after retry: 1 validation error for AnalysisReviewResult\n  Invalid JSON: EOF while parsing a string at line 34 column 22 [type=json_invalid, input_value='{\\n  \"review\": \"Critical...n      \"field\": \"inputs', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid",
+    "has_crucial_fixes": null,
+    "fixes": [],
+    "cost_usd": 0.011120999999999999
+  },
+  "_fallbacks": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_validation": {
+    "errors": [],
+    "warnings": [
+      "example_inputs.structure1: File exists but not covered by sync_patterns: PDB1.pdb",
+      "example_inputs.structure2: File exists but not covered by sync_patterns: PDB2.pdb"
+    ],
+    "auto_fixed": true
+  }
+}
